@@ -1,363 +1,81 @@
-:root{
-    --cream:#f8f1e8;
-    --pink:#dbb2ac;
-    --rose:#ca3b67;
-    --teal:#3e7c77;
-    --sage:#9abeb5;
-    --brown:#b79e80;
-    --ink:#33302d
+/* Theme and global styles */
+:root {
+  --cream: #f8f1e8; --rose: #a74356; --teal: #376b64; --ink: #303d39; --muted: #5c706a;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
 }
-    
-*{
-    box-sizing:border-box
-}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: #e3e5ed; overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #9a5b18; outline-offset: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
 
-body{
-    margin:0;
-    font-family:'DM Sans',sans-serif;
-    color:var(--ink);
-    background:var(--cream);
-}
+/* Page: the village fills the whole screen */
+.calendar-page { position: fixed; inset: 0; outline: none; }
+.scene-card { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #c1dbfb 0%, #6b99d1 55%, #306cb6 100%); overflow: hidden; }
+.scene { position: absolute; inset: 0; }
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+.scene canvas.dragging { cursor: grabbing !important; }
+.scene canvas:focus-visible { outline: 3px solid #9a5b18; outline-offset: -6px; }
+#loading-status { position: absolute; top: 20px; left: 20px; right: 20px; margin: 0; text-align: center; color: var(--teal); font-size: .85rem; z-index: 3; }
 
-button{
-    font:inherit;
-    cursor:pointer;
-}
+/* Icon-only controls */
+.scene-controls { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 5px; padding: 6px 8px; border-radius: 40px; background: #fffaf3d8; border: 1px solid #c3d1cb; backdrop-filter: blur(6px); }
+.scene-controls button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #c3d1cb; background: #fffaf3; color: var(--teal); font-size: 1.45rem; line-height: 1; padding: 0; }
+.scene-controls button:hover:not(:disabled) { background: #dce9e0; }
+.control-divider { height: 23px; border-left: 1px solid #b9cbc4; margin: 0 3px; }
 
-button:focus-visible{
-    outline:3px solid #f4a128;
-    outline-offset:4px;
-}
+/* Fallback village (no WebGL / CDN blocked) */
+.fallback-village { height: 100%; display: flex; flex-direction: column-reverse; justify-content: center; align-items: center; gap: 5px; padding: 40px 12px 90px; }
+.fallback-tier { display: flex; justify-content: center; gap: clamp(2px, .55vw, 7px); position: relative; padding: 0 4px 7px; border-bottom: 7px solid #fffdf7; border-radius: 0 0 15px 15px; background: linear-gradient(transparent 78%, #c5b095 78%); }
+.fallback-house { --house: #a74356; position: relative; width: clamp(30px, 6vw, 70px); height: clamp(45px, 10vh, 90px); flex-shrink: 0; border: 0; padding: 0; background: transparent; }
+.fallback-house::before { content: ''; position: absolute; inset: 28% 7% 0; background: var(--house); border-radius: 3px 3px 1px 1px; box-shadow: inset -5px 0 #0002, 0 3px 4px #0002; }
+.fallback-house::after { content: ''; position: absolute; inset: 0 0 auto; height: 39%; clip-path: polygon(50% 0,100% 100%,86% 100%,50% 29%,14% 100%,0 100%); background: #fffdf8; }
+.fallback-window { position: absolute; z-index: 1; width: 18%; aspect-ratio: 1; top: 32%; left: 41%; background: #ffe2a1; border: 1px solid #fff6e9; border-radius: 50%; }
+.fallback-door { display: grid; place-items: center; color: #fff5df; font: 700 clamp(.55rem, 1.2vw, .9rem) var(--serif); position: absolute; z-index: 1; bottom: 4%; left: 12%; width: 76%; height: 62%; background: #0002; border: 1px dashed #fff9e5; border-radius: 3px; }
+.fallback-house.is-open .fallback-door { background: #fff5cb; border-style: solid; }
+.fallback-house:hover { filter: brightness(1.1); }
 
-.calendar-page{
-    min-height:100vh;
-    padding:clamp(24px,5vw,72px);
-    background:var(--cream);
-}
+/* Welcome screen and falling snow */
+.eyebrow { text-transform: uppercase; color: var(--teal); font-size: .72rem; font-weight: 700; letter-spacing: .16em; }
+.welcome { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; isolation: isolate; overflow: auto; background: #d6aaa8; }
+.reveal-panel { position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 1; background: #d6aaa8; background-image: radial-gradient(#fff2de35 1px, transparent 1px); background-size: 25px 25px; pointer-events: none; }
+.panel-left { left: 0; } .panel-right { right: 0; }
+.welcome-content { position: relative; z-index: 3; text-align: center; padding: 35px 20px; max-width: 900px; }
+.welcome-mark { font-size: 3.1rem; color: #fff8e9; line-height: 1; }
+.welcome .eyebrow { color: #5a4145; margin-top: 24px; }
+.welcome h2 { font: 600 clamp(3rem, 8vw, 7.4rem)/1.04 var(--serif); letter-spacing: -.055em; margin: 17px 0; color: #fffdf5; text-shadow: 0 3px #8054551a; }
+.welcome h2 em { font-weight: 600; }
+.welcome-subtitle { font-size: clamp(1rem, 2vw, 1.35rem); color: #513e40; line-height: 1.5; }
+.enter-button { border: 0; background: var(--teal); color: white; padding: 17px 27px; border-radius: 50px; margin-top: 16px; font-weight: 700; box-shadow: 0 5px #32594f35; }
+.enter-button span { margin-left: 9px; }
+.enter-button:hover:not(:disabled) { background: #28564f; }
+#welcome-status { font-size: .75rem; color: #5a4145; margin-top: 20px; }
+.snow { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
+.flake { position: absolute; top: -35px; color: #fff; opacity: .8; text-shadow: 0 1px 3px #42635a35; user-select: none; }
+.welcome.leaving { background: transparent; pointer-events: none; }
+.welcome.leaving .welcome-content { opacity: 0; transition: opacity .18s; }
+.welcome.leaving .panel-left { transform: translateX(-110%); transition: transform .62s ease-in-out; }
+.welcome.leaving .panel-right { transform: translateX(110%); transition: transform .62s ease-in-out; }
+@keyframes snowfall { from { transform: translate(0,-35px); opacity: 0; } 12% { opacity: .65; } to { transform: translate(30px,110vh); opacity: .6; } }
 
-.calendar-header h1,.welcome h2{
-    font-family:'Shrikhand',cursive;
-}
-    
-.calendar-header h1{
-    font-size:clamp(2.6rem,6vw,5rem);
-    margin:12px 0
-}
+/* Recipe dialog */
+dialog { border: 1px solid #e3d7c9; border-radius: 22px; padding: clamp(24px, 5vw, 44px); width: min(92vw, 620px); max-height: 85dvh; overflow: auto; box-shadow: 0 25px 80px #142f2d45; background: #fffaf3; color: var(--ink); }
+dialog::backdrop { background: #233e3a9c; backdrop-filter: blur(4px); }
+.close-button { position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f1e5d8; color: var(--teal); font-size: 1.7rem; line-height: 1; }
+.recipe-meta { color: var(--teal); font-weight: 700; font-size: .78rem; padding-right: 22px; }
+.recipe-heading { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 var(--serif); color: var(--rose); margin: .55em 0; }
+#recipe-content p { line-height: 1.65; }
+#recipe-content h3 { font: 600 1.25rem var(--serif); color: var(--teal); margin-top: 1.6em; }
+.recipe-list { padding-left: 22px; line-height: 1.75; }
+.recipe-list li + li { margin-top: 5px; }
+.recipe-modal-image { display: block; width: 100%; max-height: 280px; object-fit: cover; border-radius: 14px; margin-bottom: 20px; }
 
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: repeat(12, minmax(0, 1fr));
-    gap: 7px;
-
-    width: 100%;
-    max-width: 1000px;
-    aspect-ratio: 1 / 1;
-    margin: 0 auto;
-    padding: 7px;
-}
-
-.calendar-tile {
-    position: relative;
-    min-width: 0;
-    min-height: 0;
-    perspective: 1000px;
-    border-radius: 3px;
-}
-
-.door-inside {
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  padding: 12px;
-  background: #fffaf3;
-  border: 2px solid var(--sage);
-  border-radius: 12px;
-
-  text-align: center;
-  overflow: hidden;
-}
-
-.door-recipe-name {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--brown);
-}
-
-.door-image {
-  width: 100%;
-  height: 75%;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.door {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-
-    border: 2px solid rgba(255, 255, 255, 0.45);
-    border-radius: 12px;
-    outline: 1px solid rgba(255, 255, 255, 0.2);
-    outline-offset: -8px;
-
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
-    padding: 12px;
-
-    color: white;
-    font-family: 'Fredoka', serif;
-    font-weight: 700;
-    font-size: clamp(1.5rem, 3.5vw, 3.5rem);
-
-    box-shadow: 0 6px 0 rgba(70, 50, 40, 0.08);
-
-    backface-visibility: hidden;
-    transform-style: preserve-3d;
-    transform-origin: left center;
-
-    cursor: pointer;
-}
-
-.door::before {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.8rem;
-    white-space: nowrap;
-    opacity: 0.8;
-}
-
-.calendar-tile:nth-child(4n+1) .door {
-  background: var(--teal);
-}
-
-.calendar-tile:nth-child(4n+2) .door {
-  background: var(--rose);
-}
-
-.calendar-tile:nth-child(4n+3) .door {
-  background: var(--sage);
-}
-
-.calendar-tile:nth-child(4n) .door {
-  background: #bd9b7b;
-}
-
-.calendar-tile:not(.opened) .door:hover {
-  filter: brightness(1.1);
-}
-
-.calendar-tile.opened .door {
-  pointer-events: none;
-}
-
-.calendar-tile.opened .door-inside {
-  cursor: pointer;
-}
-
-.welcome{
-    position:fixed;
-    inset:0;
-    z-index:10;
-    display:grid;
-    place-items:center;
-    overflow:hidden;
-    background:var(--pink);
-    isolation:isolate
-}
-
-.reveal-panel{
-    position:absolute;
-    top:0;
-    bottom:0;
-    width:50.2%;
-    background:var(--pink);
-    z-index:1
-}
-
-.panel-left{
-    left:0
-}
-
-.panel-right{
-    right:0
-}
-
-.welcome-content{
-    position:relative;
-    z-index:3;
-    text-align:center;
-    padding:24px;
-    max-width:850px
-}
-
-.welcome h2{
-    font-size:clamp(3rem,8vw,7.4rem);
-    line-height:1.08;
-    margin:20px 0;
-    color:#fffdf6;
-    text-shadow:0 4px 0 rgba(100,60,60,.1)
-}
-
-.welcome h2 em{
-    font-weight:600;
-    color:#fffdf6
-}
-
-.welcome-subtitle{
-    font-size:clamp(1rem,2vw,1.35rem);
-    color:#583e43
-}
-
-.enter-button{
-    border:0;
-    background:var(--teal);
-    color:white;
-    padding:17px 30px;
-    border-radius:50px;
-    margin-top:20px;
-    font-weight:700;
-    box-shadow:0 7px 0 rgba(40,80,75,.2)
-}
-
-.enter-button:hover{
-    background:#266863
-}
-
-.corner-decoration{
-    position:absolute;
-    z-index:2;
-    color:#fff8e8;
-    font-size:clamp(1.7rem,5vw,4rem);
-    letter-spacing:18px
-}
-
-.top-left{
-    top:8%;
-    left:5%
-}
-
-.bottom-right{
-    bottom:8%;
-    right:4%
-}
-
-.snow{
-    position:fixed;
-    inset:0;
-    z-index:20;
-    pointer-events:none;
-    overflow: hidden;
-}
-
-.flake{
-    position:absolute;
-    top:-30px;
-    color:white;
-    opacity:.8;
-    user-select:none;
-    text-shadow: 0 1px 3px rgba(40, 80, 75, 0.25);
-}
-
-dialog{
-    border:0;
-    border-radius:20px;
-    padding:clamp(22px,4vw,42px);
-    width:min(90vw,620px);
-    max-height:85vh;
-    overflow:auto;
-    box-shadow:0 30px 90px #0004;
-    background:#fffaf3
-}
-
-dialog::backdrop{
-    background:rgba(25,40,38,.65)
-}
-
-.close-button{
-    position:absolute;
-    right:15px;
-    top:10px;
-    border:0;
-    background:transparent;
-    font-size:2rem
-}
-
-.recipe-meta{
-    color:var(--teal);
-    font-weight:700
-}
-
-.recipe-heading{
-    font:700 clamp(1.8rem,4vw,2.6rem) 'Fredoka',serif;
-    color:var(--rose);
-    margin:.5em 0
-}
-
-.recipe-list{
-    padding-left:22px;
-    line-height:1.8
-}
-
-.recipe-modal-image {
-  display: block;
-  width: 100%;
-  max-height: 280px;
-  object-fit: cover;
-  border-radius: 14px;
-  margin-bottom: 20px;
-}
-
-#loading-status{
-    text-align:center
-}
-
-@media (max-width: 900px) {
-    .calendar-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .calendar-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .door {
-        font-size: clamp(1.8rem, 7vw, 2.8rem);
-    }
-
-    .door-recipe-name {
-        font-size: 0.65rem;
-    }
-
-    .corner-decoration {
-        letter-spacing: 5px;
-    }
-
-    .welcome h2 {
-        font-size: clamp(2.8rem, 10vw, 4.5rem);
-    }
-}
-
-@media (max-width: 380px) {
-    .calendar-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-        animation:none!important;transition:none!important;scroll-behavior:auto!important
-    }
+@media (max-width: 480px) { .scene-controls button { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .snow { display: none; }
 }
