@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#e5eeed" />
-  <title>The Christmas Dessert Village</title>
+  <title>The Christmas Dessert Calendar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
@@ -17,13 +17,16 @@
   <div id="snow" class="snow" aria-hidden="true"></div>
 
   <main id="calendar-page" class="calendar-page" tabindex="-1" inert>
-    <h1 class="sr-only">The Christmas Dessert Village</h1>
+    <h1 class="sr-only">The Christmas Dessert Calendar</h1>
     <div class="scene-card">
       <div id="calendar" class="scene" aria-label="Rotating 3D village. Drag to rotate, tap a house to open it."></div>
       <p id="loading-status" role="status" hidden></p>
       <div class="scene-controls" role="group" aria-label="Village camera controls">
         <button type="button" id="rotate-left" aria-label="Rotate village left" disabled>↶</button>
         <button type="button" id="rotate-right" aria-label="Rotate village right" disabled>↷</button>
+        <span class="control-divider" aria-hidden="true"></span>
+        <button type="button" id="pan-up" aria-label="Move view up" disabled>↑</button>
+        <button type="button" id="pan-down" aria-label="Move view down" disabled>↓</button>
         <span class="control-divider" aria-hidden="true"></span>
         <button type="button" id="zoom-out" aria-label="Zoom out" disabled>−</button>
         <button type="button" id="zoom-in" aria-label="Zoom in" disabled>+</button>
@@ -41,11 +44,11 @@
     <div class="reveal-panel panel-right" aria-hidden="true"></div>
     <div class="welcome-content">
       <div class="welcome-mark" aria-hidden="true">✳</div>
-      <p class="eyebrow">THE DECEMBER BAKERY PRESENTS</p>
-      <h2 id="welcome-title">The Christmas<br /><em>Dessert Village</em></h2>
+      <p class="eyebrow">AVANEE's DECEMBER BAKERY PRESENTS</p>
+      <h2 id="welcome-title">The Christmas<br /><em>Dessert Houses</em></h2>
       <p class="welcome-subtitle">24 little houses. 24 delicious surprises.</p>
-      <button id="enter-button" class="enter-button" type="button" disabled>Explore the village <span aria-hidden="true">↗</span></button>
-      <p id="welcome-status" role="status">Preparing the village…</p>
+      <button id="enter-button" class="enter-button" type="button" disabled>Let's start BAKING...</button>
+      <p id="welcome-status" role="status">Preparing the desserts</p>
     </div>
   </section>
 

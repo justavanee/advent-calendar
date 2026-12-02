@@ -24,6 +24,11 @@ const DOOR_IMAGES = {};
 const COLORS = ['#ac515e', '#56827b', '#cc8c91', '#72864f', '#b88643', '#5685a0'];
 // Bottom to top: 8 + 7 + 5 + 3 + 1 = 24 houses. Day 1 is the top house, day 24 the last house on the bottom tier.
 const fixedDayOrder = [17, 18, 19, 20, 21, 22, 23, 24, 10, 11, 12, 13, 14, 15, 16, 5, 6, 7, 8, 9, 2, 3, 4, 1];
+// House colour for a day (same colours the 3D houses use), so the recipe card can show the door on its own colour.
+function houseColor(day) {
+  const i = fixedDayOrder.indexOf(day);
+  return i === 23 ? '#a74356' : COLORS[i % COLORS.length];
+}
 const tiers = [
   { count: 8, radius: 3.72, platform: 4.65, offset: 0.10 },
   { count: 7, radius: 2.99, platform: 3.83, offset: 0.32 },
@@ -37,7 +42,7 @@ let sceneController = null;
 let busy = false;
 let dialogReturnFocus = null;
 const dayButtons = new Map();
-const controlIds = ['rotate-left', 'rotate-right', 'zoom-in', 'zoom-out', 'reset-view'];
+const controlIds = ['rotate-left', 'rotate-right', 'pan-up', 'pan-down', 'zoom-in', 'zoom-out', 'reset-view'];
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -102,7 +107,7 @@ function createVillage(THREE) {
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', '3D village. Use left and right arrow keys to rotate, plus and minus to zoom.');
+  canvas.setAttribute('aria-label', '3D village. Use left and right arrow keys to rotate, up and down to move the view, plus and minus to zoom.');
   calendar.replaceChildren(canvas);
 
   const camera = new THREE.OrthographicCamera(-6, 6, 6, -6, 0.1, 80);
@@ -142,7 +147,9 @@ function createVillage(THREE) {
   const torus = new THREE.TorusGeometry(1, .17, 8, 24);
   const houses = new Map();
   let angle = .20;
-  let zoom = 1;
+  const DEFAULT_ZOOM = 1; // starting zoom
+  let zoom = DEFAULT_ZOOM;
+  let panY = 0; // moves the view up (+) and down (-) the village
   let width = 1, height = 1;
   let raf = 0, disposed = false, motionId = 0;
   const target = new THREE.Vector3(0, 3.75, 0);
@@ -417,8 +424,9 @@ function createVillage(THREE) {
     camera.top = halfH; camera.bottom = -halfH;
     camera.updateProjectionMatrix();
     const distance = 20;
-    camera.position.set(Math.sin(angle) * distance, target.y + 5.5, Math.cos(angle) * distance);
-    camera.lookAt(target);
+    const ty = target.y + panY;
+    camera.position.set(Math.sin(angle) * distance, ty + 5.5, Math.cos(angle) * distance);
+    camera.lookAt(target.x, ty, target.z);
     renderer.render(scene, camera);
   }
   function invalidate() { if (!raf && !disposed) raf = requestAnimationFrame(render); }
@@ -446,8 +454,10 @@ function createVillage(THREE) {
     const difference = Math.atan2(Math.sin(next - from), Math.cos(next - from));
     return tween(duration, t => { angle = from + difference * t; }, id);
   }
-  function changeZoom(delta) { zoom = clamp(zoom + delta, .8, 1.65); invalidate(); }
-  function resetView() { zoom = 1; return turnTo(.20); }
+  function changeZoom(delta) { zoom = clamp(zoom + delta, .8, 2.4); invalidate(); }
+  const PAN_MIN = -3.8, PAN_MAX = 4.6; // bottom platform .. star on the top house
+  function movePan(delta) { panY = clamp(panY + delta, PAN_MIN, PAN_MAX); invalidate(); }
+  function resetView() { zoom = DEFAULT_ZOOM; panY = 0; return turnTo(.20); }
   function setOpened(day, value) {
     const item = houses.get(day); if (!item) return;
     item.hinge.rotation.y = value ? -Math.PI * .62 : 0;
@@ -490,7 +500,7 @@ function createVillage(THREE) {
   canvas.addEventListener('pointerdown', event => {
     if (busy || !event.isPrimary || event.button !== 0) return;
     ++motionId;
-    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, angle, dragged: false };
+    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, angle, panY, dragged: false };
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove', event => {
@@ -498,7 +508,9 @@ function createVillage(THREE) {
     const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
     if (Math.hypot(dx, dy) > 7) gesture.dragged = true;
     if (gesture.dragged) {
-      canvas.classList.add('dragging'); angle = gesture.angle - dx * .012; invalidate();
+      canvas.classList.add('dragging'); angle = gesture.angle - dx * .012;
+      const halfH = Math.max(5.9, 5.2 / (width / height)) / zoom; // drag up/down moves the view up/down
+      panY = clamp(gesture.panY + dy * (2 * halfH / height) / .96, PAN_MIN, PAN_MAX); invalidate();
     }
   });
   canvas.addEventListener('pointerup', event => {
@@ -516,7 +528,7 @@ function createVillage(THREE) {
   canvas.addEventListener('wheel', event => { event.preventDefault(); changeZoom(event.deltaY < 0 ? .08 : -.08); }, { passive: false });
   canvas.addEventListener('keydown', event => {
     if (busy) return;
-    const actions = { ArrowLeft: () => turnTo(angle - .42), ArrowRight: () => turnTo(angle + .42), '+': () => changeZoom(.15), '=': () => changeZoom(.15), '-': () => changeZoom(-.15), Home: resetView };
+    const actions = { ArrowLeft: () => turnTo(angle - .42), ArrowRight: () => turnTo(angle + .42), ArrowUp: () => movePan(.7), ArrowDown: () => movePan(-.7), '+': () => changeZoom(.15), '=': () => changeZoom(.15), '-': () => changeZoom(-.15), Home: resetView };
     if (actions[event.key]) { event.preventDefault(); actions[event.key](); }
   });
   canvas.addEventListener('webglcontextlost', event => {
@@ -529,7 +541,7 @@ function createVillage(THREE) {
   return {
     focusDay, openDoor, setOpened, resetView,
     rotate: direction => turnTo(angle + direction * .42),
-    zoom: changeZoom,
+    zoom: changeZoom, pan: movePan,
     is3D: true
   };
 }
@@ -619,15 +631,35 @@ function openRecipe(recipe, focusTarget) {
   dialogReturnFocus = focusTarget;
   recipeContent.replaceChildren();
   if (recipe.image) {
-    const image = document.createElement('img'); image.src = recipe.image; image.alt = recipe.name; image.className = 'recipe-modal-image'; recipeContent.append(image);
+    const image = document.createElement('img'); image.src = recipe.image; image.alt = recipe.name; image.className = 'recipe-modal-image'; body.append(image);
   }
+  // Left side: the door illustration for this day, on the house colour. Right side: the recipe.
+  const layout = document.createElement('div'); layout.className = 'recipe-layout';
+  const body = document.createElement('div'); body.className = 'recipe-body';
+  const doorPane = document.createElement('div'); doorPane.className = 'recipe-door';
+  doorPane.style.setProperty('--house', houseColor(recipe.day));
+  const doorArt = document.createElement('img'); doorArt.src = `doors/door${recipe.day}.png`; doorArt.alt = `Door illustration for day ${recipe.day}`;
+  doorArt.addEventListener('error', () => { layout.classList.add('no-door'); left.remove(); meta.textContent = `Day ${recipe.day} · ${metaRest}`; }); // no drawing yet for this day
+  const doorPanel = document.createElement('div'); doorPanel.className = 'door-panel';
+  const knob = document.createElement('span'); knob.className = 'door-knob'; knob.setAttribute('aria-hidden', 'true');
+  doorPanel.append(doorArt, knob);
+  doorPane.append(doorPanel);
+  const left = document.createElement('div'); left.className = 'recipe-left';
+  const dayLabel = document.createElement('p'); dayLabel.className = 'door-day';
+  const dayWord = document.createElement('span'); dayWord.textContent = 'Day';
+  const dayNum = document.createElement('strong'); dayNum.textContent = recipe.day;
+  dayLabel.append(dayWord, dayNum);
+  left.append(dayLabel, doorPane);
+  layout.append(left, body);
   const meta = document.createElement('p'); meta.className = 'recipe-meta';
-  meta.textContent = `Day ${recipe.day} · ${recipe.category} · ${recipe.prepTime} · ${recipe.difficulty}`;
+  const metaRest = `${recipe.category} · ${recipe.prepTime} · ${recipe.difficulty}`;
+  meta.textContent = metaRest;
   const title = document.createElement('h2'); title.id = 'recipe-title'; title.className = 'recipe-heading'; title.textContent = recipe.name;
   const description = document.createElement('p'); description.textContent = recipe.description;
-  recipeContent.append(meta, title, description);
-  appendList(recipeContent, 'Ingredients', recipe.ingredients);
-  appendList(recipeContent, 'Instructions', recipe.instructions, true);
+  body.append(meta, title, description);
+  appendList(body, 'Ingredients', recipe.ingredients);
+  appendList(body, 'Instructions', recipe.instructions, true);
+  recipeContent.append(layout);
   dialog.showModal(); dialog.scrollTop = 0;
 }
 document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
@@ -637,7 +669,7 @@ dialog.addEventListener('close', () => {
 });
 for (const [id, action] of Object.entries({
   'rotate-left': () => sceneController.rotate(-1), 'rotate-right': () => sceneController.rotate(1),
-  'zoom-in': () => sceneController.zoom(.15), 'zoom-out': () => sceneController.zoom(-.15), 'reset-view': () => sceneController.resetView()
+  'pan-up': () => sceneController.pan(.8), 'pan-down': () => sceneController.pan(-.8), 'zoom-in': () => sceneController.zoom(.15), 'zoom-out': () => sceneController.zoom(-.15), 'reset-view': () => sceneController.resetView()
 })) document.getElementById(id).addEventListener('click', () => { if (!busy && sceneController?.is3D) action(); });
 document.querySelector('#reset-progress').addEventListener('click', () => {
   if (busy || !opened.size || !window.confirm('Close all houses and reset your discovered recipes?')) return;
