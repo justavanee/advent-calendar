@@ -672,7 +672,7 @@ for (const [id, action] of Object.entries({
   'pan-up': () => sceneController.pan(.8), 'pan-down': () => sceneController.pan(-.8), 'zoom-in': () => sceneController.zoom(.15), 'zoom-out': () => sceneController.zoom(-.15), 'reset-view': () => sceneController.resetView()
 })) document.getElementById(id).addEventListener('click', () => { if (!busy && sceneController?.is3D) action(); });
 document.querySelector('#reset-progress').addEventListener('click', () => {
-  if (busy || !opened.size || !window.confirm('Close all houses and reset your discovered recipes?')) return;
+  if (busy || !opened.size) return;
   opened.clear(); saveProgress();
   for (const day of fixedDayOrder) sceneController?.setOpened(day, false);
   updateProgress();
