@@ -42,6 +42,11 @@ let sceneController = null;
 let busy = false;
 let dialogReturnFocus = null;
 const dayButtons = new Map();
+// Text count of opened houses (also announced to screen readers).
+const progressCount = document.createElement('p');
+progressCount.id = 'progress-count'; progressCount.className = 'progress-count';
+progressCount.setAttribute('role', 'status'); progressCount.setAttribute('aria-live', 'polite');
+document.querySelector('.scene-card')?.append(progressCount);
 const controlIds = ['rotate-left', 'rotate-right', 'pan-up', 'pan-down', 'zoom-in', 'zoom-out', 'reset-view'];
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -56,6 +61,7 @@ function saveProgress() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened])); } catch { /* session-only progress */ }
 }
 function updateProgress() {
+  progressCount.textContent = `${opened.size} of 24 opened`;
   document.querySelector('#reset-progress').disabled = !opened.size || busy;
   for (const [day, button] of dayButtons) {
     button.setAttribute('aria-label', `Day ${day}, ${opened.has(day) ? 'discovered, view recipe' : 'open house'}`);

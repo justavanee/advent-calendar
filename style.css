@@ -40,20 +40,20 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #9a5b18; out
 .fallback-house:hover { filter: brightness(1.1); }
 
 /* Welcome screen and falling snow */
-.eyebrow { text-transform: uppercase; color: var(--teal); font-size: .72rem; font-weight: 700; letter-spacing: .16em; }
+.eyebrow { text-transform: uppercase; color: var(--teal); font-size: .875rem; font-weight: 700; letter-spacing: .16em; }
 .welcome { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; isolation: isolate; overflow: auto; background: #d6aaa8; }
 .reveal-panel { position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 1; background: #d6aaa8; background-image: radial-gradient(#fff2de35 1px, transparent 1px); background-size: 25px 25px; pointer-events: none; }
 .panel-left { left: 0; } .panel-right { right: 0; }
 .welcome-content { position: relative; z-index: 3; text-align: center; padding: 35px 20px; max-width: 900px; }
 .welcome-mark { font-size: 3.1rem; color: #fff8e9; line-height: 1; }
-.welcome .eyebrow { color: #5a4145; margin-top: 24px; }
-.welcome h2 { font: 600 clamp(3rem, 8vw, 7.4rem)/1.04 var(--serif); letter-spacing: -.055em; margin: 17px 0; color: #fffdf5; text-shadow: 0 3px #8054551a; }
+.welcome .eyebrow { color: #4a3236; margin-top: 24px; }
+.welcome h2 { font: 600 clamp(3rem, 8vw, 7.4rem)/1.04 var(--serif); letter-spacing: -.055em; margin: 17px 0; color: #5b2330; text-shadow: 0 2px #fffdf545; }
 .welcome h2 em { font-weight: 600; }
-.welcome-subtitle { font-size: clamp(1rem, 2vw, 1.35rem); color: #513e40; line-height: 1.5; }
+.welcome-subtitle { font-size: clamp(1rem, 2vw, 1.35rem); color: #43302f; line-height: 1.5; }
 .enter-button { border: 0; background: var(--teal); color: white; padding: 17px 27px; border-radius: 50px; margin-top: 16px; font-weight: 700; box-shadow: 0 5px #32594f35; }
 .enter-button span { margin-left: 9px; }
 .enter-button:hover:not(:disabled) { background: #28564f; }
-#welcome-status { font-size: .75rem; color: #5a4145; margin-top: 20px; }
+#welcome-status { font-size: .875rem; color: #4a3236; margin-top: 20px; }
 .snow { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
 .flake { position: absolute; top: -35px; color: #fff; opacity: .8; text-shadow: 0 1px 3px #42635a35; user-select: none; }
 .welcome.leaving { background: transparent; pointer-events: none; }
@@ -63,9 +63,9 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #9a5b18; out
 @keyframes snowfall { from { transform: translate(0,-35px); opacity: 0; } 12% { opacity: .65; } to { transform: translate(30px,110vh); opacity: .6; } }
 
 /* Recipe dialog */
-dialog { border: 1px solid #e3d7c9; border-radius: 22px; padding: clamp(24px, 5vw, 44px); width: min(94vw, 940px); max-height: 85dvh; overflow: auto; box-shadow: 0 25px 80px #142f2d45; background: #fffaf3; color: var(--ink); }
+dialog { --dpad: clamp(24px, 5vw, 44px); border: 1px solid #e3d7c9; border-radius: 22px; padding: var(--dpad); width: min(94vw, 940px); max-height: 85dvh; overflow: auto; box-shadow: 0 25px 80px #142f2d45; background: #fffaf3; color: var(--ink); }
 dialog::backdrop { background: #233e3a9c; backdrop-filter: blur(4px); }
-.close-button { position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f1e5d8; color: var(--teal); font-size: 1.7rem; line-height: 1; }
+.close-button { position: sticky; top: calc(10px - var(--dpad)); z-index: 5; display: block; margin: calc(10px - var(--dpad)) calc(12px - var(--dpad)) calc(var(--dpad) - 54px) auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f1e5d8; color: var(--teal); font-size: 1.7rem; line-height: 1; }
 .recipe-meta { color: var(--teal); font-weight: 700; font-size: .78rem; padding-right: 22px; }
 .recipe-heading { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 var(--serif); color: var(--rose); margin: .55em 0; }
 #recipe-content p { line-height: 1.65; }
@@ -99,3 +99,12 @@ dialog::backdrop { background: #233e3a9c; backdrop-filter: blur(4px); }
   .recipe-left { position: static; }
 }
 .recipe-left .recipe-meta { text-align: center; padding-right: 0; margin: 16px 0 0; font-size: 1.1rem; }
+
+/* Accessibility: the hidden day list becomes a visible bar while it has keyboard focus */
+#day-list:focus-within { position: fixed; z-index: 20; top: 14px; left: 50%; transform: translateX(-50%); width: min(94vw, 760px); height: auto; margin: 0; padding: 10px 12px 12px; overflow: visible; clip: auto; white-space: normal; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; background: #fffaf3f2; border: 1px solid #c3d1cb; border-radius: 18px; box-shadow: 0 8px 28px #142f2d3a; }
+#day-list:focus-within::before { content: attr(aria-label); flex-basis: 100%; text-align: center; font-size: .9rem; font-weight: 700; color: var(--teal); margin-bottom: 2px; }
+#day-list:focus-within button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #c3d1cb; background: #fff; color: var(--teal); font-weight: 700; font-size: 1rem; }
+#day-list:focus-within button:focus-visible { outline: 3px solid #9a5b18; outline-offset: 2px; background: #f1e5d8; }
+
+/* Accessibility: visible count of opened houses */
+.progress-count { position: absolute; top: 16px; left: 16px; z-index: 3; margin: 0; padding: 4px 13px 5px; border-radius: 30px; background: none; border: 1.5px solid #fff; color: #fff; font: 600 .82rem/1.3 var(--serif); letter-spacing: .04em; text-shadow: 0 1px 3px #0f2f5c66; }
