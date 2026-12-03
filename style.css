@@ -98,3 +98,4 @@ dialog::backdrop { background: #233e3a9c; backdrop-filter: blur(4px); }
   .recipe-layout { grid-template-columns: 1fr; }
   .recipe-left { position: static; }
 }
+.recipe-left .recipe-meta { text-align: center; padding-right: 0; margin: 16px 0 0; font-size: 1.1rem; }

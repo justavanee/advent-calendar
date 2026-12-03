@@ -665,7 +665,8 @@ function openRecipe(recipe, focusTarget) {
   meta.textContent = `${recipe.prepTime} · ${recipe.difficulty}`;
   const title = document.createElement('h2'); title.id = 'recipe-title'; title.className = 'recipe-heading'; title.textContent = recipe.name;
   const description = document.createElement('p'); description.textContent = recipe.description;
-  body.append(meta, title, description);
+  left.append(meta); // time and difficulty sit under the photo
+  body.append(title, description);
   appendList(body, 'Ingredients', recipe.ingredients);
   appendList(body, 'Instructions', recipe.instructions, true);
   recipeContent.append(layout);
