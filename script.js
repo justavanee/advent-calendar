@@ -630,30 +630,39 @@ function openRecipe(recipe, focusTarget) {
   if (dialog.open) return;
   dialogReturnFocus = focusTarget;
   recipeContent.replaceChildren();
-  if (recipe.image) {
-    const image = document.createElement('img'); image.src = recipe.image; image.alt = recipe.name; image.className = 'recipe-modal-image'; body.append(image);
-  }
-  // Left side: the door illustration for this day, on the house colour. Right side: the recipe.
   const layout = document.createElement('div'); layout.className = 'recipe-layout';
-  const body = document.createElement('div'); body.className = 'recipe-body';
-  const doorPane = document.createElement('div'); doorPane.className = 'recipe-door';
-  doorPane.style.setProperty('--house', houseColor(recipe.day));
-  const doorArt = document.createElement('img'); doorArt.src = `doors/door${recipe.day}.png`; doorArt.alt = `Door illustration for day ${recipe.day}`;
-  doorArt.addEventListener('error', () => { layout.classList.add('no-door'); left.remove(); meta.textContent = `Day ${recipe.day} · ${metaRest}`; }); // no drawing yet for this day
-  const doorPanel = document.createElement('div'); doorPanel.className = 'door-panel';
-  const knob = document.createElement('span'); knob.className = 'door-knob'; knob.setAttribute('aria-hidden', 'true');
-  doorPanel.append(doorArt, knob);
-  doorPane.append(doorPanel);
   const left = document.createElement('div'); left.className = 'recipe-left';
+  left.style.setProperty('--house', houseColor(recipe.day));
+  const body = document.createElement('div'); body.className = 'recipe-body';
+
+  // Top left: a small door (drawing + knob) with "Day N" beside it.
+  const head = document.createElement('div'); head.className = 'recipe-head';
+  const doorPane = document.createElement('div'); doorPane.className = 'recipe-door';
+  const doorPanel = document.createElement('div'); doorPanel.className = 'door-panel';
+  const doorArt = document.createElement('img'); doorArt.src = `doors/door${recipe.day}.png`; doorArt.alt = `Door illustration for day ${recipe.day}`;
+  doorArt.addEventListener('error', () => doorPane.remove()); // no drawing yet for this day
+  const knob = document.createElement('span'); knob.className = 'door-knob'; knob.setAttribute('aria-hidden', 'true');
+  doorPanel.append(doorArt, knob); doorPane.append(doorPanel);
   const dayLabel = document.createElement('p'); dayLabel.className = 'door-day';
   const dayWord = document.createElement('span'); dayWord.textContent = 'Day';
   const dayNum = document.createElement('strong'); dayNum.textContent = recipe.day;
   dayLabel.append(dayWord, dayNum);
-  left.append(dayLabel, doorPane);
+  head.append(doorPane, dayLabel);
+
+  // Below it: the dessert photo (desserts/door<day>.jpeg) on a frame in the door's colour.
+  const photo = document.createElement('div'); photo.className = 'recipe-photo';
+  const photoImg = document.createElement('img'); photoImg.alt = recipe.name;
+  const photoFiles = [`door${recipe.day}.jpeg`, `door${recipe.day}.jpg`, `door${recipe.day}.png`, `dessert${recipe.day}.jpeg`, `dessert${recipe.day}.jpg`];
+  const tryPhoto = () => { const file = photoFiles.shift(); if (file) photoImg.src = `desserts/${file}`; else photo.remove(); };
+  photoImg.addEventListener('error', tryPhoto);
+  tryPhoto();
+  photo.append(photoImg);
+  left.append(head, photo);
   layout.append(left, body);
+
+  // Right side: the recipe.
   const meta = document.createElement('p'); meta.className = 'recipe-meta';
-  const metaRest = `${recipe.category} · ${recipe.prepTime} · ${recipe.difficulty}`;
-  meta.textContent = metaRest;
+  meta.textContent = `${recipe.prepTime} · ${recipe.difficulty}`;
   const title = document.createElement('h2'); title.id = 'recipe-title'; title.className = 'recipe-heading'; title.textContent = recipe.name;
   const description = document.createElement('p'); description.textContent = recipe.description;
   body.append(meta, title, description);

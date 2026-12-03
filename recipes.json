@@ -1,536 +1,600 @@
+
 [
   {
     "id": 1,
     "day": 1,
-    "name": "Gingerbread Cheesecake Cups",
-    "category": "Dessert",
-    "prepTime": "20 min + chilling",
+    "name": "Chocolate Mug Cake",
+    "prepTime": "5 min",
     "difficulty": "Easy",
-    "description": "Creamy no-bake cheesecake layered with spiced gingerbread crumbs.",
+    "description": "A warm, fluffy chocolate cake made in a mug in just a few minutes.",
     "ingredients": [
-      "100 g cream cheese",
-      "3 tbsp Greek yogurt",
-      "2 tbsp powdered sugar",
-      "1/2 tsp gingerbread spice",
-      "6 ginger biscuits"
+      "4 tbsp all-purpose flour",
+      "2 tbsp cocoa powder",
+      "3 tbsp sugar",
+      "1/4 tsp baking powder",
+      "3 tbsp milk",
+      "2 tbsp vegetable oil",
+      "1/4 tsp vanilla extract",
+      "1 tbsp chocolate chips"
     ],
     "instructions": [
-      "Beat cream cheese, yogurt, sugar and spice until smooth.",
-      "Crush biscuits and divide between two glasses.",
-      "Layer with cheesecake mixture and refrigerate for at least 1 hour."
+      "Mix flour, cocoa powder, sugar and baking powder in a microwave-safe mug.",
+      "Add milk, oil and vanilla extract and stir until smooth.",
+      "Fold in chocolate chips.",
+      "Microwave for 60-90 seconds until the cake is cooked but still soft."
     ]
   },
   {
     "id": 2,
     "day": 2,
-    "name": "Gulab Jamun",
-    "category": "Dessert",
-    "prepTime": "40 min",
-    "difficulty": "Medium",
-    "description": "Soft Indian milk dumplings soaked in fragrant cardamom syrup.",
+    "name": "Strawberry Yogurt Bark",
+    "prepTime": "10 min + freezing",
+    "difficulty": "Easy",
+    "description": "A refreshing frozen yogurt treat topped with juicy strawberries and crunchy granola.",
     "ingredients": [
-      "1 cup milk powder",
-      "1/4 cup all-purpose flour",
-      "1/4 tsp baking soda",
-      "1/4 cup milk, as needed",
-      "1 cup sugar",
-      "1 cup water",
-      "3 cardamom pods",
-      "Neutral oil for frying"
+      "1 cup Greek yogurt",
+      "2 tbsp honey",
+      "5 strawberries, sliced",
+      "2 tbsp granola",
+      "1 tbsp dark chocolate chips"
     ],
     "instructions": [
-      "Simmer sugar, water and crushed cardamom for 8 minutes; keep syrup warm.",
-      "Mix milk powder, flour and baking soda; add milk gradually to make a soft dough and shape small smooth balls.",
-      "Fry on low-medium heat until deep golden, then soak in warm syrup for at least 1 hour."
+      "Mix Greek yogurt with honey.",
+      "Spread the mixture evenly on a parchment-lined tray.",
+      "Top with sliced strawberries, granola and chocolate chips.",
+      "Freeze for 3-4 hours until solid.",
+      "Break into pieces and serve frozen."
     ]
   },
   {
     "id": 3,
     "day": 3,
-    "name": "Peppermint Bark Brownies",
-    "category": "Dessert",
-    "prepTime": "45 min",
-    "difficulty": "Medium",
-    "description": "Fudgy chocolate brownies topped with peppermint and white chocolate.",
+    "name": "Oreo Cheesecake Cups",
+    "prepTime": "15 min + refrigerating",
+    "difficulty": "Easy",
+    "description": "Creamy no-bake cheesecake layered with crushed Oreos for a delicious individual dessert.",
     "ingredients": [
-      "1/2 cup butter",
-      "3/4 cup sugar",
-      "2 eggs",
-      "1/2 cup flour",
-      "1/3 cup cocoa powder",
-      "1/2 cup white chocolate chips",
-      "2 tbsp crushed peppermint candy"
+      "8 Oreo cookies",
+      "100 g cream cheese",
+      "1/4 cup whipped cream",
+      "2 tbsp powdered sugar",
+      "1/2 tsp vanilla extract"
     ],
     "instructions": [
-      "Heat oven to 350°F and line an 8-inch pan.",
-      "Whisk melted butter, sugar and eggs; fold in flour and cocoa.",
-      "Bake 20–25 minutes, cool, then drizzle with melted white chocolate and sprinkle peppermint candy."
+      "Crush the Oreo cookies and reserve some for topping.",
+      "Beat cream cheese, powdered sugar and vanilla until smooth.",
+      "Gently fold in whipped cream.",
+      "Layer crushed Oreos and cheesecake mixture in small glasses.",
+      "Top with extra Oreo crumbs and refrigerate for at least 1 hour."
     ]
   },
   {
     "id": 4,
     "day": 4,
-    "name": "Gajar Ka Halwa",
-    "category": "Dessert",
-    "prepTime": "50 min",
+    "name": "Chocolate Covered Banana Bites",
+    "prepTime": "10 min + freezing",
     "difficulty": "Easy",
-    "description": "A comforting North Indian carrot pudding scented with cardamom.",
+    "description": "Frozen banana slices dipped in chocolate and topped with crunchy nuts.",
     "ingredients": [
-      "3 cups grated carrots",
-      "2 cups whole milk",
-      "3 tbsp sugar",
-      "1 tbsp ghee",
-      "1/4 tsp cardamom",
-      "2 tbsp chopped pistachios"
+      "2 ripe bananas",
+      "100 g dark chocolate",
+      "1 tsp coconut oil",
+      "2 tbsp chopped almonds",
+      "1 tbsp shredded coconut"
     ],
     "instructions": [
-      "Simmer carrots and milk in a heavy pan, stirring, until most liquid evaporates.",
-      "Stir in sugar, ghee and cardamom; cook until glossy and thick.",
-      "Serve warm topped with pistachios."
+      "Slice bananas into bite-sized rounds.",
+      "Melt dark chocolate with coconut oil in the microwave.",
+      "Dip each banana slice into melted chocolate.",
+      "Sprinkle with chopped almonds and coconut.",
+      "Freeze for 1-2 hours until firm."
     ]
   },
   {
     "id": 5,
     "day": 5,
-    "name": "Cranberry Orange Shortbread",
-    "category": "Dessert",
-    "prepTime": "35 min + chilling",
+    "name": "Classic Chocolate Chip Cookies",
+    "prepTime": "25 min",
     "difficulty": "Easy",
-    "description": "Buttery shortbread flecked with tart cranberries and bright citrus.",
+    "description": "Soft and chewy homemade cookies loaded with gooey chocolate chips.",
     "ingredients": [
-      "1/2 cup softened butter",
-      "1/3 cup powdered sugar",
-      "1 cup flour",
-      "1 tsp orange zest",
-      "1/4 cup finely chopped dried cranberries"
+      "1 cup all-purpose flour",
+      "1/2 tsp baking soda",
+      "1/4 cup softened butter",
+      "1/3 cup brown sugar",
+      "2 tbsp white sugar",
+      "1 egg yolk",
+      "1/2 tsp vanilla extract",
+      "1/3 cup chocolate chips"
     ],
     "instructions": [
-      "Cream butter and sugar, then mix in flour, zest and cranberries.",
-      "Shape into a log and chill 30 minutes; slice into rounds.",
-      "Bake at 325°F for 15–18 minutes until edges are lightly golden."
+      "Preheat oven to 350°F (175°C).",
+      "Cream butter and both sugars until fluffy.",
+      "Mix in egg yolk and vanilla.",
+      "Add flour and baking soda and mix until a dough forms.",
+      "Fold in chocolate chips.",
+      "Make small dough balls and bake for 10-12 minutes."
     ]
   },
   {
     "id": 6,
     "day": 6,
-    "name": "Rasmalai",
-    "category": "Dessert",
-    "prepTime": "35 min + chilling",
-    "difficulty": "Medium",
-    "description": "Soft paneer patties in saffron-cardamom sweetened milk.",
+    "name": "Mango Shrikhand",
+    "prepTime": "15 min + refrigerating",
+    "difficulty": "Easy",
+    "description": "A creamy Indian dessert made with thick yogurt, sweet mango pulp and aromatic cardamom.",
     "ingredients": [
-      "200 g fresh soft paneer (chhena)",
-      "3 cups whole milk",
-      "1/4 cup sugar",
-      "Pinch saffron",
-      "1/4 tsp cardamom",
-      "2 tbsp chopped pistachios"
+      "1 cup thick Greek yogurt",
+      "1/2 cup mango pulp",
+      "3 tbsp powdered sugar",
+      "1/4 tsp cardamom powder",
+      "1 tbsp chopped pistachios",
+      "A few saffron strands"
     ],
     "instructions": [
-      "Knead drained soft paneer until smooth and form small flat patties.",
-      "Gently simmer patties in lightly boiling water until firm and cooked through, about 10–12 minutes; drain.",
-      "Reduce milk with sugar, saffron and cardamom; cool, add patties and chill before serving with pistachios."
+      "Whisk Greek yogurt until smooth and creamy.",
+      "Add mango pulp, powdered sugar and cardamom powder.",
+      "Mix until everything is well combined.",
+      "Refrigerate for at least 30 minutes.",
+      "Garnish with pistachios and saffron before serving."
     ]
   },
   {
     "id": 7,
     "day": 7,
-    "name": "Brown Butter Chai Snowball Cookies",
-    "category": "Dessert",
-    "prepTime": "35 min",
-    "difficulty": "Medium",
-    "description": "Nutty powdered-sugar cookies with warming chai spices.",
+    "name": "Peanut Butter Energy Balls",
+    "prepTime": "10 min",
+    "difficulty": "Easy",
+    "description": "No-bake bite-sized treats made with peanut butter, oats and chocolate chips.",
     "ingredients": [
-      "1/2 cup butter",
-      "1/4 cup powdered sugar, plus extra",
-      "1 cup flour",
-      "1/3 cup finely chopped almonds",
-      "1/2 tsp chai spice"
+      "1/2 cup rolled oats",
+      "1/4 cup peanut butter",
+      "2 tbsp honey",
+      "2 tbsp chocolate chips",
+      "1 tbsp shredded coconut"
     ],
     "instructions": [
-      "Brown butter and cool until spreadable.",
-      "Mix with sugar, flour, almonds and spice; shape into balls.",
-      "Bake at 350°F for 12–14 minutes, cool slightly and roll in powdered sugar."
+      "Add oats, peanut butter and honey to a bowl.",
+      "Mix until a sticky dough forms.",
+      "Fold in chocolate chips and coconut.",
+      "Roll into small bite-sized balls.",
+      "Refrigerate for 20 minutes before serving."
     ]
   },
   {
     "id": 8,
     "day": 8,
-    "name": "Kesar Pista Kulfi",
-    "category": "Dessert",
-    "prepTime": "20 min + freezing",
+    "name": "Mini Apple Crumble",
+    "prepTime": "30 min",
     "difficulty": "Easy",
-    "description": "Dense Indian saffron and pistachio frozen milk dessert.",
+    "description": "Warm cinnamon-spiced apples topped with a buttery, crunchy oat crumble.",
     "ingredients": [
-      "2 cups whole milk",
-      "1/3 cup sweetened condensed milk",
-      "Pinch saffron",
-      "1/4 tsp cardamom",
-      "3 tbsp chopped pistachios"
+      "1 large apple, diced",
+      "1 tbsp brown sugar",
+      "1/4 tsp cinnamon",
+      "1/4 cup rolled oats",
+      "2 tbsp all-purpose flour",
+      "2 tbsp butter",
+      "1 tbsp sugar"
     ],
     "instructions": [
-      "Simmer milk until reduced by about one-third, stirring frequently.",
-      "Stir in condensed milk, saffron, cardamom and pistachios; cool.",
-      "Pour into molds and freeze for at least 6 hours."
+      "Preheat oven to 350°F (175°C).",
+      "Toss diced apples with brown sugar and cinnamon.",
+      "Place apples in a small oven-safe dish.",
+      "Mix oats, flour, sugar and butter until crumbly.",
+      "Spread the crumble mixture over the apples.",
+      "Bake for 20-25 minutes until golden and bubbly."
     ]
   },
   {
     "id": 9,
     "day": 9,
-    "name": "Pistachio Rose Shortbread Stars",
-    "category": "Dessert",
-    "prepTime": "40 min",
-    "difficulty": "Medium",
-    "description": "Delicate star-shaped cookies with pistachio and floral rosewater.",
+    "name": "Chocolate Strawberry Bites",
+    "prepTime": "15 min + refrigerating",
+    "difficulty": "Easy",
+    "description": "Fresh strawberries coated in rich melted chocolate for a simple homemade treat.",
     "ingredients": [
-      "1/2 cup butter",
-      "1/3 cup powdered sugar",
-      "1 cup flour",
-      "1/3 cup finely ground pistachios",
-      "1/2 tsp food-grade rosewater"
+      "10 fresh strawberries",
+      "100 g milk or dark chocolate",
+      "1 tsp coconut oil",
+      "1 tbsp crushed almonds",
+      "1 tbsp white chocolate"
     ],
     "instructions": [
-      "Cream butter and sugar, then mix in flour, pistachios and rosewater.",
-      "Chill dough 20 minutes, roll out and cut into stars.",
-      "Bake at 350°F for 11–13 minutes."
+      "Wash strawberries and dry them completely.",
+      "Melt chocolate with coconut oil in the microwave.",
+      "Dip strawberries into the melted chocolate.",
+      "Sprinkle crushed almonds over the chocolate.",
+      "Drizzle with melted white chocolate.",
+      "Refrigerate until the chocolate sets."
     ]
   },
   {
     "id": 10,
     "day": 10,
-    "name": "Shahi Tukda",
-    "category": "Dessert",
-    "prepTime": "30 min",
+    "name": "Gulab Jamun",
+    "prepTime": "35 min",
     "difficulty": "Medium",
-    "description": "Crisp fried bread topped with rich saffron milk and nuts.",
+    "description": "Soft, golden Indian milk-solid dumplings soaked in fragrant cardamom and rose-flavored sugar syrup.",
     "ingredients": [
-      "2 slices white bread",
-      "1 tbsp ghee",
-      "1 cup whole milk",
-      "2 tbsp sugar",
-      "Pinch saffron",
-      "1 tbsp chopped almonds",
-      "1 tbsp chopped pistachios"
+      "1 cup milk powder",
+      "1/4 cup all-purpose flour",
+      "2 tbsp ghee",
+      "1/4 cup milk",
+      "1/4 tsp baking soda",
+      "1 cup sugar",
+      "1 cup water",
+      "2 cardamom pods",
+      "1 tsp rose water",
+      "Oil or ghee for frying"
     ],
     "instructions": [
-      "Simmer milk, sugar and saffron until slightly thickened.",
-      "Cut bread into triangles and toast in ghee until crisp and golden.",
-      "Spoon warm saffron milk over bread and garnish with nuts; serve promptly."
+      "Combine milk powder, flour and baking soda in a bowl.",
+      "Add ghee and gradually mix in milk to form a soft dough.",
+      "Let the dough rest for 5 minutes.",
+      "Roll into small smooth balls without cracks.",
+      "Heat oil on low-medium heat and fry the balls until golden brown.",
+      "Boil sugar, water and cardamom for 5-7 minutes to make syrup.",
+      "Stir in rose water and add the warm fried balls.",
+      "Let them soak for at least 30 minutes before serving."
     ]
   },
   {
     "id": 11,
     "day": 11,
-    "name": "Red Velvet Crinkle Cookies",
-    "category": "Dessert",
-    "prepTime": "50 min",
-    "difficulty": "Medium",
-    "description": "Vibrant cocoa cookies with snowy powdered-sugar cracks.",
+    "name": "Nutella Stuffed Pancake Bites",
+    "prepTime": "20 min",
+    "difficulty": "Easy",
+    "description": "Fluffy mini pancakes with a surprise melted Nutella center.",
     "ingredients": [
-      "3/4 cup flour",
-      "2 tbsp cocoa powder",
-      "1/2 tsp baking powder",
+      "1 cup all-purpose flour",
+      "1 tbsp sugar",
+      "1 tsp baking powder",
+      "3/4 cup milk",
       "1 egg",
-      "1/3 cup sugar",
-      "2 tbsp oil",
-      "Red food coloring",
-      "1/3 cup powdered sugar"
+      "1 tbsp melted butter",
+      "1/2 tsp vanilla extract",
+      "4 tbsp Nutella"
     ],
     "instructions": [
-      "Mix flour, cocoa and baking powder; separately whisk egg, sugar, oil and coloring.",
-      "Combine, chill 30 minutes and roll dough into balls coated generously in powdered sugar.",
-      "Bake at 350°F for 10–12 minutes."
+      "Spoon small Nutella discs onto parchment paper and freeze for 15 minutes.",
+      "Mix flour, sugar and baking powder in a bowl.",
+      "Add milk, egg, butter and vanilla and whisk into a smooth batter.",
+      "Pour a little batter onto a greased pan.",
+      "Place a frozen Nutella disc in the center and cover with more batter.",
+      "Cook on both sides until golden and fluffy."
     ]
   },
   {
     "id": 12,
     "day": 12,
-    "name": "Coconut Ladoo",
-    "category": "Dessert",
+    "name": "Banana Oat Cookies",
     "prepTime": "20 min",
     "difficulty": "Easy",
-    "description": "Tender Indian coconut sweets with cardamom and condensed milk.",
+    "description": "Naturally sweet, soft cookies made with bananas and oats, perfect for a quick snack.",
     "ingredients": [
-      "2 cups unsweetened desiccated coconut, plus extra",
-      "1/2 cup sweetened condensed milk",
-      "1/4 tsp cardamom",
-      "1 tsp ghee"
+      "2 ripe bananas",
+      "1 cup rolled oats",
+      "2 tbsp chocolate chips",
+      "1/2 tsp cinnamon",
+      "1/2 tsp vanilla extract"
     ],
     "instructions": [
-      "Warm ghee, coconut and condensed milk in a pan over low heat.",
-      "Stir until the mixture holds together; add cardamom and cool slightly.",
-      "Roll into small balls and coat with extra coconut."
+      "Preheat oven to 350°F (175°C).",
+      "Mash bananas in a bowl until smooth.",
+      "Mix in oats, chocolate chips, cinnamon and vanilla.",
+      "Scoop small portions onto a lined baking tray.",
+      "Flatten slightly and bake for 12-15 minutes.",
+      "Cool before serving."
     ]
   },
   {
     "id": 13,
     "day": 13,
-    "name": "Sticky Toffee Pudding",
-    "category": "Dessert",
-    "prepTime": "50 min",
-    "difficulty": "Medium",
-    "description": "Warm date sponge with a silky brown-butter toffee sauce.",
+    "name": "Caramel Bread Pudding",
+    "prepTime": "35 min",
+    "difficulty": "Easy",
+    "description": "A soft and comforting bread pudding with a sweet homemade caramel layer.",
     "ingredients": [
-      "1/2 cup chopped dates",
-      "1/3 cup boiling water",
-      "1/4 tsp baking soda",
-      "1/2 cup flour",
+      "4 slices white bread",
+      "1 cup milk",
       "1 egg",
-      "2 tbsp butter",
-      "3 tbsp brown sugar",
-      "3 tbsp cream"
+      "3 tbsp sugar",
+      "1/2 tsp vanilla extract",
+      "3 tbsp sugar for caramel",
+      "1 tbsp butter"
     ],
     "instructions": [
-      "Soak dates in boiling water and baking soda for 10 minutes; mash.",
-      "Mix dates with flour, egg and 1 tbsp sugar; bake in greased ramekins at 350°F for 20–25 minutes.",
-      "Simmer butter, remaining sugar and cream into a sauce; pour over warm cakes."
+      "Melt 3 tablespoons of sugar in a saucepan until golden caramel forms.",
+      "Immediately pour caramel into a small heatproof baking dish.",
+      "Tear bread into small pieces.",
+      "Whisk milk, egg, sugar, vanilla and melted butter.",
+      "Add bread pieces and mix until softened.",
+      "Pour the mixture over the caramel.",
+      "Bake in a water bath at 350°F (175°C) for 25-30 minutes until set.",
+      "Cool slightly, invert onto a plate and serve."
     ]
   },
   {
     "id": 14,
     "day": 14,
-    "name": "Moong Dal Halwa",
-    "category": "Dessert",
-    "prepTime": "55 min + soaking",
-    "difficulty": "Medium",
-    "description": "Rich golden lentil halwa slow-cooked with ghee and cardamom.",
+    "name": "No-Bake Biscoff Cheesecake",
+    "prepTime": "20 min + refrigerating",
+    "difficulty": "Easy",
+    "description": "A creamy cheesecake with a buttery Biscoff biscuit base and a delicious cookie butter topping.",
     "ingredients": [
-      "1/2 cup split yellow moong dal",
-      "3 tbsp ghee",
-      "1/3 cup sugar",
-      "1 cup milk",
-      "1/4 tsp cardamom",
-      "1 tbsp chopped cashews"
+      "8 Biscoff biscuits",
+      "2 tbsp melted butter",
+      "100 g cream cheese",
+      "1/4 cup whipped cream",
+      "2 tbsp powdered sugar",
+      "2 tbsp Biscoff spread"
     ],
     "instructions": [
-      "Soak dal for 3 hours, drain and grind into a coarse paste.",
-      "Cook paste in ghee over low heat, stirring frequently, until fragrant and golden.",
-      "Slowly add warm milk, sugar and cardamom; stir until thick and top with cashews."
+      "Crush Biscoff biscuits and mix with melted butter.",
+      "Press the mixture into the bottom of two small glasses.",
+      "Beat cream cheese and powdered sugar until smooth.",
+      "Fold in whipped cream.",
+      "Spoon the cheesecake mixture over the biscuit base.",
+      "Melt Biscoff spread slightly and drizzle over the top.",
+      "Refrigerate for at least 2 hours before serving."
     ]
   },
   {
     "id": 15,
     "day": 15,
-    "name": "Chocolate Orange Yule Log",
-    "category": "Dessert",
-    "prepTime": "70 min",
-    "difficulty": "Medium",
-    "description": "Rolled chocolate sponge with orange cream and chocolate frosting.",
+    "name": "Chocolate Coconut Ladoo",
+    "prepTime": "15 min",
+    "difficulty": "Easy",
+    "description": "A fun chocolate twist on traditional Indian coconut ladoos, made with condensed milk.",
     "ingredients": [
-      "3 eggs",
-      "1/2 cup sugar",
-      "1/3 cup flour",
+      "1 cup desiccated coconut",
+      "1/4 cup condensed milk",
       "2 tbsp cocoa powder",
-      "3/4 cup whipping cream",
-      "1 tsp orange zest",
-      "100 g dark chocolate"
+      "1/4 tsp cardamom powder",
+      "2 tbsp extra desiccated coconut for coating"
     ],
     "instructions": [
-      "Whip eggs and sugar until thick, fold in flour and cocoa, and spread in a lined shallow pan.",
-      "Bake at 350°F for 10–12 minutes; roll warm sponge in parchment and cool.",
-      "Unroll, spread with whipped cream and orange zest, reroll and coat with melted-and-cooled chocolate."
+      "Mix coconut, condensed milk, cocoa powder and cardamom in a bowl.",
+      "Stir until a thick mixture forms.",
+      "Refrigerate for 10 minutes if the mixture feels too sticky.",
+      "Roll into small round balls.",
+      "Coat each ladoo with extra desiccated coconut.",
+      "Refrigerate until firm and serve."
     ]
   },
   {
     "id": 16,
     "day": 16,
-    "name": "Besan Ladoo",
-    "category": "Dessert",
-    "prepTime": "30 min",
+    "name": "Mini S'mores Dip",
+    "prepTime": "10 min",
     "difficulty": "Easy",
-    "description": "Roasted chickpea-flour sweets with ghee, cardamom and nuts.",
+    "description": "A gooey melted chocolate and marshmallow dip inspired by classic campfire s'mores.",
     "ingredients": [
-      "1 cup besan (chickpea flour)",
-      "1/3 cup ghee",
-      "1/2 cup powdered sugar",
-      "1/4 tsp cardamom",
-      "2 tbsp chopped almonds"
+      "1/2 cup chocolate chips",
+      "1/2 cup mini marshmallows",
+      "1 tbsp milk",
+      "6 graham crackers"
     ],
     "instructions": [
-      "Roast besan in ghee over low heat, stirring, until deeply fragrant and golden, about 15–20 minutes.",
-      "Cool until just warm, then mix in powdered sugar, cardamom and almonds.",
-      "Shape into balls and let set."
+      "Preheat oven to 400°F (200°C).",
+      "Spread chocolate chips in a small oven-safe dish.",
+      "Add milk and cover with mini marshmallows.",
+      "Bake for 5-7 minutes until marshmallows are golden.",
+      "Serve warm with graham crackers for dipping."
     ]
   },
   {
     "id": 17,
     "day": 17,
-    "name": "Peppermint Hot Chocolate Tiramisu",
-    "category": "Dessert",
-    "prepTime": "25 min + chilling",
+    "name": "Mango Kulfi",
+    "prepTime": "15 min + freezing",
     "difficulty": "Easy",
-    "description": "Layers of cocoa-dipped biscuits and peppermint mascarpone cream.",
+    "description": "A creamy Indian frozen dessert made with mango, condensed milk and cardamom.",
     "ingredients": [
-      "8 ladyfingers",
-      "1/2 cup cooled hot chocolate",
-      "1/2 cup mascarpone",
-      "1/2 cup whipped cream",
-      "1 tbsp powdered sugar",
-      "1 drop peppermint extract",
-      "Cocoa powder"
+      "1 cup mango pulp",
+      "1/2 cup heavy cream",
+      "1/2 cup condensed milk",
+      "1/4 tsp cardamom powder",
+      "2 tbsp chopped pistachios"
     ],
     "instructions": [
-      "Fold mascarpone, whipped cream, sugar and peppermint extract together.",
-      "Briefly dip ladyfingers in cooled hot chocolate and layer with cream in cups.",
-      "Chill for at least 2 hours and dust with cocoa."
+      "Whisk mango pulp, heavy cream and condensed milk together.",
+      "Add cardamom powder and chopped pistachios.",
+      "Pour the mixture into popsicle molds or small cups.",
+      "Freeze for at least 6 hours or overnight.",
+      "Unmold and serve chilled."
     ]
   },
   {
     "id": 18,
     "day": 18,
-    "name": "Phirni",
-    "category": "Dessert",
-    "prepTime": "35 min + chilling",
+    "name": "Cinnamon Sugar Donuts",
+    "prepTime": "25 min",
     "difficulty": "Easy",
-    "description": "Creamy Indian ground-rice pudding infused with saffron and cardamom.",
+    "description": "Soft, fluffy little donut coated in sweet cinnamon sugar.",
     "ingredients": [
-      "3 tbsp basmati rice",
-      "2 cups whole milk",
-      "3 tbsp sugar",
-      "Pinch saffron",
-      "1/4 tsp cardamom",
-      "1 tbsp chopped pistachios"
+      "1 cup all-purpose flour",
+      "1/4 cup sugar",
+      "1 tsp baking powder",
+      "1/2 cup milk",
+      "1 tbsp melted butter",
+      "1/2 tsp vanilla extract",
+      "1/4 cup sugar for coating",
+      "1 tsp cinnamon",
+      "Oil for frying"
     ],
     "instructions": [
-      "Soak rice 20 minutes, drain and grind coarsely.",
-      "Simmer ground rice in milk, stirring, until thick and cooked through.",
-      "Add sugar, saffron and cardamom; chill in bowls and top with pistachios."
+      "Mix flour, sugar and baking powder in a bowl.",
+      "Add milk, melted butter and vanilla to form a thick batter.",
+      "Heat oil in a deep pan over medium-low heat.",
+      "Drop small spoonfuls of batter in the shape of a ring into the oil.",
+      "Fry until golden brown and cooked through.",
+      "Mix cinnamon and sugar in a bowl.",
+      "Roll warm donut holes in the cinnamon sugar mixture."
     ]
   },
   {
     "id": 19,
     "day": 19,
-    "name": "Cranberry White Chocolate Blondies",
-    "category": "Dessert",
-    "prepTime": "40 min",
+    "name": "Rasmalai Tres Leches Cups",
+    "prepTime": "20 min + refrigerating",
     "difficulty": "Easy",
-    "description": "Chewy vanilla bars studded with cranberries and white chocolate.",
+    "description": "A fusion dessert combining soft cake, creamy three-milk mixture and classic rasmalai flavors.",
     "ingredients": [
-      "1/2 cup melted butter",
-      "3/4 cup brown sugar",
-      "1 egg",
-      "1 cup flour",
-      "1/2 tsp vanilla",
-      "1/3 cup dried cranberries",
-      "1/3 cup white chocolate chips"
+      "2 slices plain sponge cake",
+      "1/4 cup whole milk",
+      "2 tbsp condensed milk",
+      "2 tbsp heavy cream",
+      "1/4 tsp cardamom powder",
+      "A few saffron strands",
+      "1 tbsp chopped pistachios"
     ],
     "instructions": [
-      "Heat oven to 350°F and line an 8-inch square pan.",
-      "Mix butter, sugar, egg and vanilla; fold in flour, cranberries and chips.",
-      "Bake 22–27 minutes until just set; cool before slicing."
+      "Cut sponge cake into small cubes.",
+      "Mix milk, condensed milk, cream, cardamom and saffron.",
+      "Place cake cubes into small serving glasses.",
+      "Pour the milk mixture over the cake until well soaked.",
+      "Refrigerate for at least 1 hour.",
+      "Garnish with chopped pistachios before serving."
     ]
   },
   {
     "id": 20,
     "day": 20,
-    "name": "Jalebi",
-    "category": "Dessert",
-    "prepTime": "45 min + resting",
-    "difficulty": "Medium",
-    "description": "Crisp spiral Indian sweets dipped in cardamom sugar syrup.",
+    "name": "Apple Nachos",
+    "prepTime": "10 min",
+    "difficulty": "Easy",
+    "description": "Crisp apple slices arranged like nachos and drizzled with peanut butter and chocolate.",
     "ingredients": [
-      "1 cup all-purpose flour",
-      "2 tbsp yogurt",
-      "1/4 tsp baking powder",
-      "Water as needed",
-      "1 cup sugar",
-      "1/2 cup water",
-      "Pinch cardamom",
-      "Oil for frying"
+      "2 apples",
+      "2 tbsp peanut butter",
+      "2 tbsp melted chocolate",
+      "2 tbsp granola",
+      "1 tbsp chopped almonds",
+      "1 tsp honey"
     ],
     "instructions": [
-      "Mix flour, yogurt, baking powder and water into a thick piping batter; rest 30 minutes.",
-      "Simmer sugar, water and cardamom into a lightly sticky syrup.",
-      "Pipe spirals into medium-hot oil, fry crisp and dip briefly in warm syrup."
+      "Core and thinly slice the apples.",
+      "Arrange the apple slices on a serving plate.",
+      "Warm peanut butter slightly until easy to drizzle.",
+      "Drizzle peanut butter, chocolate and honey over the apples.",
+      "Sprinkle with granola and chopped almonds.",
+      "Serve immediately."
     ]
   },
   {
     "id": 21,
     "day": 21,
-    "name": "Salted Caramel Gingerbread Cheesecake",
-    "category": "Dessert",
-    "prepTime": "45 min + chilling",
+    "name": "Red Velvet Cupcakes",
+    "prepTime": "35 min",
     "difficulty": "Easy",
-    "description": "Spiced no-bake cheesecake topped with salted caramel.",
+    "description": "Soft, fluffy red velvet cupcakes with a hint of cocoa, topped with creamy homemade cream cheese frosting.",
     "ingredients": [
-      "6 ginger biscuits",
-      "2 tbsp melted butter",
-      "150 g cream cheese",
-      "1/4 cup whipped cream",
-      "2 tbsp powdered sugar",
-      "1/2 tsp cinnamon and ginger mix",
-      "3 tbsp caramel sauce",
-      "Pinch flaky salt"
+      "1 cup all-purpose flour",
+      "3/4 cup sugar",
+      "1 tbsp cocoa powder",
+      "1/2 tsp baking soda",
+      "1/4 tsp salt",
+      "1/2 cup buttermilk",
+      "1/4 cup vegetable oil",
+      "1 egg",
+      "1/2 tsp vanilla extract",
+      "1 tsp white vinegar",
+      "1 tbsp red food coloring",
+      "100 g cream cheese, softened",
+      "2 tbsp softened butter",
+      "1/2 cup powdered sugar",
+      "1/2 tsp vanilla extract for frosting"
     ],
     "instructions": [
-      "Mix crushed biscuits with butter and press into small serving glasses.",
-      "Beat cream cheese, whipped cream, sugar and spices; spoon over crumbs.",
-      "Chill 30 minutes, then top with caramel and a little flaky salt."
+      "Preheat oven to 350°F (175°C) and line a cupcake tray with paper liners.",
+      "In a bowl, whisk together flour, sugar, cocoa powder, baking soda and salt.",
+      "In another bowl, mix buttermilk, oil, egg, vanilla, vinegar and red food coloring.",
+      "Gradually add the wet ingredients to the dry ingredients and mix until just combined.",
+      "Divide the batter evenly between cupcake liners, filling each about two-thirds full.",
+      "Bake for 18-22 minutes or until a toothpick inserted in the center comes out clean.",
+      "Allow cupcakes to cool completely.",
+      "For the frosting, beat cream cheese and butter until smooth.",
+      "Add powdered sugar and vanilla extract and beat until fluffy.",
+      "Spread or pipe the cream cheese frosting onto the cooled cupcakes and enjoy."
     ]
   },
   {
     "id": 22,
     "day": 22,
-    "name": "Mysore Pak",
-    "category": "Dessert",
-    "prepTime": "35 min",
-    "difficulty": "Medium",
-    "description": "A rich South Indian sweet made with gram flour, ghee and sugar.",
+    "name": "Fruit Custard",
+    "prepTime": "20 min + refrigerating",
+    "difficulty": "Easy",
+    "description": "A colorful Indian-style fruit custard with creamy vanilla custard and fresh seasonal fruits.",
     "ingredients": [
-      "1/2 cup besan (chickpea flour)",
-      "1/2 cup sugar",
-      "1/4 cup water",
-      "1/2 cup ghee"
+      "2 cups whole milk",
+      "2 tbsp vanilla custard powder",
+      "3 tbsp sugar",
+      "1/4 cup chopped apples",
+      "1/4 cup chopped bananas",
+      "1/4 cup chopped grapes",
+      "1/4 cup chopped mango"
     ],
     "instructions": [
-      "Sift besan and grease a small tray; keep ghee warm.",
-      "Boil sugar and water until slightly syrupy, then stir in besan gradually.",
-      "Add warm ghee a little at a time, stirring until mixture turns porous and leaves the pan; spread in tray and cut while warm."
+      "Mix custard powder with 1/4 cup cold milk until smooth.",
+      "Heat the remaining milk with sugar in a saucepan.",
+      "Add the custard mixture slowly while stirring continuously.",
+      "Cook on low heat until thickened.",
+      "Cool completely and refrigerate.",
+      "Fold in chopped fruits just before serving.",
+      "Put it in a bowl and serve chilled."
     ]
   },
   {
     "id": 23,
     "day": 23,
-    "name": "Spiced Pear Almond Tartlets",
-    "category": "Dessert",
-    "prepTime": "50 min",
-    "difficulty": "Medium",
-    "description": "Flaky pastry cups filled with almond cream and cinnamon pears.",
+    "name": "Peanut Butter Chocolate Fudge",
+    "prepTime": "10 min + refrigerating",
+    "difficulty": "Easy",
+    "description": "Rich, creamy two-layer chocolate and peanut butter fudge that requires no baking.",
     "ingredients": [
-      "1 sheet puff pastry",
-      "1 ripe pear",
-      "2 tbsp ground almonds",
-      "2 tbsp softened butter",
-      "2 tbsp sugar",
-      "1 egg yolk",
-      "1/4 tsp cinnamon"
+      "1/2 cup chocolate chips",
+      "1/4 cup peanut butter",
+      "2 tbsp condensed milk",
+      "1 tbsp butter",
+      "1/4 cup crushed peanuts"
     ],
     "instructions": [
-      "Heat oven to 375°F; cut pastry into six squares and score a border on each.",
-      "Mix almonds, butter, sugar and yolk; spread within borders and top with thin pear slices.",
-      "Dust with cinnamon and bake 20–25 minutes until golden."
+      "Melt chocolate chips with butter and condensed milk in the microwave.",
+      "Spread the chocolate mixture into a small parchment-lined container.",
+      "Warm peanut butter slightly and swirl it over the chocolate.",
+      "Sprinkle crushed peanuts on top.",
+      "Refrigerate for 2-3 hours until firm.",
+      "Cut into small squares and serve."
     ]
   },
   {
     "id": 24,
     "day": 24,
-    "name": "Rabri with Rose and Pistachio",
-    "category": "Dessert",
-    "prepTime": "50 min + chilling",
-    "difficulty": "Medium",
-    "description": "Slow-reduced Indian milk dessert with rose, cardamom and pistachios.",
+    "name": "Cinnamon Sugar French Toast Sticks",
+    "prepTime": "15 min",
+    "difficulty": "Easy",
+    "description": "Golden, crispy French toast sticks coated in cinnamon sugar and perfect for dipping.",
     "ingredients": [
-      "3 cups whole milk",
-      "3 tbsp sugar",
-      "1/4 tsp cardamom",
-      "1/2 tsp food-grade rosewater",
-      "2 tbsp chopped pistachios",
-      "Pinch saffron"
+      "4 slices thick bread",
+      "1 egg",
+      "1/4 cup milk",
+      "1/2 tsp vanilla extract",
+      "1/2 tsp cinnamon",
+      "2 tbsp sugar",
+      "1 tbsp butter",
+      "2 tbsp maple syrup"
     ],
     "instructions": [
-      "Simmer milk in a wide heavy pan, scraping the sides and stirring, until reduced by about half.",
-      "Add sugar, cardamom and saffron; cook 5 minutes more and cool.",
-      "Stir in rosewater, chill and garnish with pistachios."
+      "Cut bread slices into thick strips.",
+      "Whisk egg, milk and vanilla in a shallow bowl.",
+      "Dip each bread strip into the egg mixture.",
+      "Heat butter in a pan over medium heat.",
+      "Cook bread sticks on all sides until golden brown.",
+      "Mix cinnamon and sugar in a bowl.",
+      "Toss warm French toast sticks in cinnamon sugar.",
+      "Serve with maple syrup for dipping."
     ]
   }
 ]
