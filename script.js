@@ -46,7 +46,9 @@ const dayButtons = new Map();
 const progressCount = document.createElement('p');
 progressCount.id = 'progress-count'; progressCount.className = 'progress-count';
 progressCount.setAttribute('role', 'status'); progressCount.setAttribute('aria-live', 'polite');
-document.querySelector('.scene-card')?.append(progressCount);
+const progressHint = document.createElement('p');
+progressHint.className = 'scene-hint'; progressHint.textContent = "Click on a door to find out what's behind it!";
+document.querySelector('.scene-card')?.append(progressCount, progressHint);
 const controlIds = ['rotate-left', 'rotate-right', 'pan-up', 'pan-down', 'zoom-in', 'zoom-out', 'reset-view'];
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -62,6 +64,7 @@ function saveProgress() {
 }
 function updateProgress() {
   progressCount.textContent = `${opened.size} of 24 opened`;
+  progressHint.classList.toggle('is-hidden', opened.size > 0); // the tip fades away once a door has been opened
   document.querySelector('#reset-progress').disabled = !opened.size || busy;
   for (const [day, button] of dayButtons) {
     button.setAttribute('aria-label', `Day ${day}, ${opened.has(day) ? 'discovered, view recipe' : 'open house'}`);
